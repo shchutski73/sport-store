@@ -1,10 +1,16 @@
 "use client";
 
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { ProductCard } from './ProductCard';
 import { Product } from './ProductCard';
+import { useAuth } from '../contexts/AuthContext';
+
+const API_URL = process.env.NEXT_PUBLIC_API_URL || '/api';
 
 export function Products() {
+  const router = useRouter();
+  const { isAuthenticated } = useAuth();
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -12,7 +18,6 @@ export function Products() {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const API_URL = process.env.NEXT_PUBLIC_API_URL || '/api';
         const response = await fetch(`${API_URL}/products/`);
         if (!response.ok) {
           throw new Error('Failed to fetch products');
@@ -30,9 +35,33 @@ export function Products() {
     fetchProducts();
   }, []);
 
-  const handleAddToCart = (productId: number) => {
-    // Implement add to cart logic here
-    console.log('Add to cart:', productId);
+  const handleAddToCart = async (productId: number) => {
+    if (!isAuthenticated) {
+      alert('Для добавления в корзину необходимо войти в систему');
+      router.push('/login');
+      return;
+    }
+
+    try {
+      const token = localStorage.getItem('access_token');
+      const response = await fetch(`${API_URL}/cart/add/`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ product_id: productId, quantity: 1 }),
+      });
+
+      if (response.ok) {
+        alert('Товар добавлен в корзину!');
+      } else {
+        alert('Ошибка при добавлении товара в корзину');
+      }
+    } catch (error) {
+      console.error('Error adding to cart:', error);
+      alert('Ошибка при добавлении товара в корзину');
+    }
   };
 
   if (loading) {

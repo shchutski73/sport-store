@@ -96,7 +96,7 @@ export default function ContactsPage() {
               <div className="overflow-hidden rounded-lg shadow-lg border border-gray-200 bg-white">
                 <iframe
                   title="Магазин SportStore на Яндекс.Картах"
-                  src="https://yandex.ru/map-widget/v1/?ll=37.617635%2C55.755821&z=14&l=map&pt=37.617635%2C55.755821%2Cpm2rdl"
+                  src="https://yandex.ru/map-widget/v1/?ll=27.5615%2C53.9023&z=14&l=map&pt=27.5615%2C53.9023%2Cpm2rdl"
                   width="100%"
                   height="400"
                   loading="lazy"
