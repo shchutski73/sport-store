@@ -91,7 +91,7 @@ class Command(BaseCommand):
                 'slug': 'puma-training-shorts',
                 'description': 'Спортивные шорты Puma для тренировок. Легкие, эластичные, с карманами для мелочей. Идеальны для фитнеса, бега и активного отдыха.',
                 'price': 39.99,
-                'image_url': 'https://images.unsplash.com/photo-1506629905607-1b0b0c0b0b0b?w=500',
+                'image_url': 'https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=500',
                 'category': categories['clothing'],
                 'specifications': [
                     {'name': 'Бренд', 'value': 'Puma'},
@@ -231,7 +231,7 @@ class Command(BaseCommand):
                 'slug': 'nike-dri-fit-socks',
                 'description': 'Комплект спортивных носков Nike Dri-FIT (3 пары) с технологией отвода влаги. Анатомическая форма, усиленные зоны. Идеальны для бега и тренировок.',
                 'price': 19.99,
-                'image_url': 'https://images.unsplash.com/photo-1586350977772-b3b4e4e7d3c7?w=500',
+                'image_url': 'https://images.unsplash.com/photo-1582966772680-860e372bb558?w=500',
                 'category': categories['accessories'],
                 'specifications': [
                     {'name': 'Бренд', 'value': 'Nike'},
