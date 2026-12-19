@@ -66,8 +66,10 @@ export function FAQ() {
                 </div>
               </button>
               {openIndex === index && (
-                <div className="px-6 pb-6">
-                  <p className="text-gray-600">{faq.answer}</p>
+                <div className="mx-6 mb-6 rounded-lg border-l-4 border-orange-500 bg-orange-50 px-5 py-4">
+                  <p className="text-base font-medium leading-relaxed text-orange-900">
+                    {faq.answer}
+                  </p>
                 </div>
               )}
             </div>

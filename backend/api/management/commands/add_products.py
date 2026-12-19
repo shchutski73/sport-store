@@ -34,8 +34,8 @@ class Command(BaseCommand):
                 'price': 129.99,
                 'image_url': 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500',
                 'extra_images': [
-                    'https://images.unsplash.com/photo-1543508282-6c1cfd3e2c41?w=500',
                     'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=500',
+                    'https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=500',
                 ],
                 'category': categories['sneakers'],
                 'specifications': [
@@ -51,10 +51,10 @@ class Command(BaseCommand):
                 'slug': 'adidas-ultraboost-22',
                 'description': 'Премиальные беговые кроссовки Adidas Ultraboost 22 с технологией Boost для отличной амортизации и энергоотдачи. Подходят для длительных пробежек и интенсивных тренировок.',
                 'price': 149.99,
-                'image_url': 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=500',
+                'image_url': 'https://images.unsplash.com/photo-1691067951700-138ca8f4841f?w=500',
                 'extra_images': [
-                    'https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=500',
-                    'https://images.unsplash.com/photo-1562183241-b937e95585b6?w=500',
+                    'https://plus.unsplash.com/premium_photo-1667762240906-3227a30e0fc2?w=500',
+                    'https://images.unsplash.com/photo-1593287073863-c992914cb3e3?w=500',
                 ],
                 'category': categories['sneakers'],
                 'specifications': [
@@ -70,10 +70,10 @@ class Command(BaseCommand):
                 'slug': 'nike-dri-fit-suit',
                 'description': 'Спортивный костюм Nike Dri-FIT из влагоотводящей ткани. Обеспечивает комфорт и свободу движений во время тренировок. Идеален для бега, фитнеса и активного отдыха.',
                 'price': 89.99,
-                'image_url': 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500',
+                'image_url': 'https://images.unsplash.com/photo-1706879349357-f17b91de99a5?w=500',
                 'extra_images': [
-                    'https://images.unsplash.com/photo-1552374128-0e68d660dd9e?w=500',
-                    'https://images.unsplash.com/photo-1483721310020-4efdb2e26203?w=500',
+                    'https://images.unsplash.com/photo-1698653223590-a81513f95f4f?w=500',
+                    'https://images.unsplash.com/photo-1606105961732-6332674f4ee6?w=500',
                 ],
                 'category': categories['clothing'],
                 'specifications': [
@@ -89,10 +89,10 @@ class Command(BaseCommand):
                 'slug': 'adidas-climalite-t-shirt',
                 'description': 'Спортивная футболка Adidas Climalite с технологией быстрого отвода влаги. Легкая и дышащая ткань обеспечивает комфорт во время интенсивных тренировок.',
                 'price': 34.99,
-                'image_url': 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500',
+                'image_url': 'https://images.unsplash.com/photo-1555274175-75f4056dfd05?w=500',
                 'extra_images': [
+                    'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500',
                     'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=500',
-                    'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=500',
                 ],
                 'category': categories['clothing'],
                 'specifications': [
@@ -107,10 +107,10 @@ class Command(BaseCommand):
                 'slug': 'puma-training-shorts',
                 'description': 'Спортивные шорты Puma для тренировок. Легкие, эластичные, с карманами для мелочей. Идеальны для фитнеса, бега и активного отдыха.',
                 'price': 39.99,
-                'image_url': 'https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=500',
+                'image_url': 'https://images.unsplash.com/photo-1601393709771-3938c63d41a6?w=500',
                 'extra_images': [
-                    'https://images.unsplash.com/photo-1552902019-ebcd97aa9ec0?w=500',
-                    'https://images.unsplash.com/photo-1564531426696-64d283864838?w=500',
+                    'https://images.unsplash.com/photo-1589562481113-10555af3f69d?w=500',
+                    'https://images.unsplash.com/photo-1779102166166-7328d3d5e950?w=500',
                 ],
                 'category': categories['clothing'],
                 'specifications': [
@@ -125,10 +125,10 @@ class Command(BaseCommand):
                 'slug': 'dumbbells-2x20kg',
                 'description': 'Разборные гантели с набором блинов общим весом 2x20 кг. Хромированные грифы, прорезиненные блины. Идеально для домашних тренировок и тренажерного зала.',
                 'price': 79.99,
-                'image_url': 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=500',
+                'image_url': 'https://images.unsplash.com/photo-1638536532686-d610adfc8e5c?w=500',
                 'extra_images': [
+                    'https://plus.unsplash.com/premium_photo-1671028546491-f70b21a32cc2?w=500',
                     'https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?w=500',
-                    'https://images.unsplash.com/photo-1638536532686-d610ad034ef8?w=500',
                 ],
                 'category': categories['equipment'],
                 'specifications': [
@@ -143,10 +143,10 @@ class Command(BaseCommand):
                 'slug': 'yoga-mat-premium-10mm',
                 'description': 'Профессиональный йога-мат толщиной 10 мм с антискользящим покрытием. Идеален для йоги, пилатеса и фитнеса. Легко сворачивается и переносится.',
                 'price': 29.99,
-                'image_url': 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=500',
+                'image_url': 'https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?w=500',
                 'extra_images': [
+                    'https://plus.unsplash.com/premium_photo-1661777196224-bfda51e61cfd?w=500',
                     'https://images.unsplash.com/photo-1592417817098-8fd3d9eb14a5?w=500',
-                    'https://images.unsplash.com/photo-1549573303-532993214398?w=500',
                 ],
                 'category': categories['equipment'],
                 'specifications': [
@@ -161,10 +161,10 @@ class Command(BaseCommand):
                 'slug': 'speed-jump-rope',
                 'description': 'Профессиональная скоростная скакалка с подшипниками для плавного вращения. Регулируемая длина. Идеальна для кардио-тренировок и кроссфита.',
                 'price': 14.99,
-                'image_url': 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=500',
+                'image_url': 'https://images.unsplash.com/photo-1516876345887-6dd74f80787a?w=500',
                 'extra_images': [
-                    'https://images.unsplash.com/photo-1434682881908-a48186194416?w=500',
-                    'https://images.unsplash.com/photo-1552199068-4a07a67ddfa9?w=500',
+                    'https://plus.unsplash.com/premium_photo-1664299555455-3e0a5542d3ea?w=500',
+                    'https://images.unsplash.com/photo-1551958219-acbc608c6377?w=500',
                 ],
                 'category': categories['equipment'],
                 'specifications': [
@@ -179,10 +179,10 @@ class Command(BaseCommand):
                 'slug': 'nike-brasilia-bag',
                 'description': 'Вместительная спортивная сумка Nike Brasilia с отделениями для обуви и влажных вещей. Удобные ручки и регулируемый ремень для переноски.',
                 'price': 44.99,
-                'image_url': 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500',
+                'image_url': 'https://images.unsplash.com/photo-1692506530242-c12d6c3ae2e2?w=500',
                 'extra_images': [
-                    'https://images.unsplash.com/photo-1547948549-f94754f6bec1?w=500',
-                    'https://images.unsplash.com/photo-1569623120642-25b5ea9119e3?w=500',
+                    'https://plus.unsplash.com/premium_photo-1678739395192-bfdd13322d34?w=500',
+                    'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500',
                 ],
                 'category': categories['accessories'],
                 'specifications': [
@@ -199,8 +199,8 @@ class Command(BaseCommand):
                 'price': 9.99,
                 'image_url': 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=500',
                 'extra_images': [
+                    'https://plus.unsplash.com/premium_photo-1664527305901-db3d4e724d15?w=500',
                     'https://images.unsplash.com/photo-1523362628745-0c100150b504?w=500',
-                    'https://images.unsplash.com/photo-1570831739432-38ea8576de4c?w=500',
                 ],
                 'category': categories['accessories'],
                 'specifications': [
@@ -217,8 +217,8 @@ class Command(BaseCommand):
                 'price': 49.99,
                 'image_url': 'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=500',
                 'extra_images': [
-                    'https://images.unsplash.com/photo-1557438159-71564eb2df45?w=500',
-                    'https://images.unsplash.com/photo-1575311373947-060947270509?w=500',
+                    'https://images.unsplash.com/photo-1434494878577-86c23bcb06b9?w=500',
+                    'https://plus.unsplash.com/premium_photo-1712761996875-3057cee4f6af?w=500',
                 ],
                 'category': categories['accessories'],
                 'specifications': [
@@ -233,10 +233,10 @@ class Command(BaseCommand):
                 'slug': 'new-balance-574',
                 'description': 'Классические кроссовки New Balance 574 с энкаустической подошвой. Удобные и стильные, подходят для повседневной носки и легких тренировок.',
                 'price': 99.99,
-                'image_url': 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500',
+                'image_url': 'https://images.unsplash.com/photo-1621315271772-28b1f3a5df87?w=500',
                 'extra_images': [
-                    'https://images.unsplash.com/photo-1539185441755-76947481168a?w=500',
-                    'https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=500',
+                    'https://images.unsplash.com/photo-1559745206-ca4056293ddc?w=500',
+                    'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500',
                 ],
                 'category': categories['sneakers'],
                 'specifications': [
@@ -251,10 +251,10 @@ class Command(BaseCommand):
                 'slug': 'nike-sportswear-hoodie',
                 'description': 'Теплая толстовка с капюшоном Nike Sportswear из мягкого флиса. Удобный крой, карман-кенгуру. Идеальна для тренировок на улице и повседневной носки.',
                 'price': 69.99,
-                'image_url': 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500',
+                'image_url': 'https://images.unsplash.com/photo-1611886658579-83fc4eae8176?w=500',
                 'extra_images': [
-                    'https://images.unsplash.com/photo-1620799140478-a3f9b6c1b4d8?w=500',
-                    'https://images.unsplash.com/photo-1614853201645-14519ce9b8dc?w=500',
+                    'https://images.unsplash.com/photo-1586791400644-b04429f7d808?w=500',
+                    'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500',
                 ],
                 'category': categories['clothing'],
                 'specifications': [
@@ -269,10 +269,10 @@ class Command(BaseCommand):
                 'slug': 'adidas-tiro-football',
                 'description': 'Профессиональный футбольный мяч Adidas Tiro для тренировок и игр. Качественная кожа, отличный отскок и контроль. Соответствует стандартам FIFA.',
                 'price': 24.99,
-                'image_url': 'https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=500',
+                'image_url': 'https://images.unsplash.com/photo-1529900748604-07564a03e7a6?w=500',
                 'extra_images': [
-                    'https://images.unsplash.com/photo-1551958219-acbc608c6377?w=500',
-                    'https://images.unsplash.com/photo-1553297828-1020e2a4818d?w=500',
+                    'https://plus.unsplash.com/premium_photo-1661881922562-e819632c451a?w=500',
+                    'https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=500',
                 ],
                 'category': categories['equipment'],
                 'specifications': [
@@ -287,10 +287,9 @@ class Command(BaseCommand):
                 'slug': 'nike-dri-fit-socks',
                 'description': 'Комплект спортивных носков Nike Dri-FIT (3 пары) с технологией отвода влаги. Анатомическая форма, усиленные зоны. Идеальны для бега и тренировок.',
                 'price': 19.99,
-                'image_url': 'https://images.unsplash.com/photo-1582966772680-860e372bb558?w=500',
+                'image_url': 'https://images.unsplash.com/photo-1521093470119-a3acdc43374a?w=500',
                 'extra_images': [
-                    'https://images.unsplash.com/photo-1586851899034-3d5443d7123f?w=500',
-                    'https://images.unsplash.com/photo-1574664437238-c2f516185cb7?w=500',
+                    'https://plus.unsplash.com/premium_photo-1755034654684-284d5cdb193b?w=500',
                 ],
                 'category': categories['accessories'],
                 'specifications': [
