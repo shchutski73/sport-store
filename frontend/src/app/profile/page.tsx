@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { FormEvent, useEffect, useState } from 'react';
+import { ChangeEvent, FormEvent, useEffect, useRef, useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api';
@@ -19,6 +19,15 @@ export default function ProfilePage() {
   const { user, isAuthenticated, loading: authLoading, refreshUser } = useAuth();
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
+  const [patronymic, setPatronymic] = useState('');
+  const [phone, setPhone] = useState('');
+  const [birthDate, setBirthDate] = useState('');
+  const [city, setCity] = useState('');
+  const [address, setAddress] = useState('');
+  const [avatarFile, setAvatarFile] = useState<File | null>(null);
+  const [avatarPreview, setAvatarPreview] = useState('');
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [saving, setSaving] = useState(false);
@@ -26,6 +35,8 @@ export default function ProfilePage() {
   const [error, setError] = useState('');
   const [orders, setOrders] = useState<OrderSummary[]>([]);
   const [loadingOrders, setLoadingOrders] = useState(true);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const cameraInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (!authLoading && !isAuthenticated) {
@@ -37,8 +48,23 @@ export default function ProfilePage() {
     if (user) {
       setUsername(user.username);
       setEmail(user.email);
+      setFirstName(user.first_name || '');
+      setLastName(user.last_name || '');
+      setPatronymic(user.patronymic || '');
+      setPhone(user.phone || '');
+      setBirthDate(user.birth_date || '');
+      setCity(user.city || '');
+      setAddress(user.address || '');
     }
   }, [user]);
+
+  useEffect(() => {
+    return () => {
+      if (avatarPreview.startsWith('blob:')) {
+        URL.revokeObjectURL(avatarPreview);
+      }
+    };
+  }, [avatarPreview]);
 
   useEffect(() => {
     if (!isAuthenticated) return;
@@ -60,6 +86,24 @@ export default function ProfilePage() {
     fetchOrders();
   }, [isAuthenticated]);
 
+  const handleAvatarChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      setError('Выберите файл изображения');
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setError('Размер фото не должен превышать 5 МБ');
+      return;
+    }
+
+    setError('');
+    setAvatarFile(file);
+    setAvatarPreview(URL.createObjectURL(file));
+  };
+
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     setSaving(true);
@@ -68,18 +112,26 @@ export default function ProfilePage() {
 
     try {
       const token = localStorage.getItem('access_token');
+      const formData = new FormData();
+      formData.append('username', username);
+      formData.append('email', email);
+      formData.append('first_name', firstName);
+      formData.append('last_name', lastName);
+      formData.append('patronymic', patronymic);
+      formData.append('phone', phone);
+      formData.append('birth_date', birthDate);
+      formData.append('city', city);
+      formData.append('address', address);
+      if (currentPassword) formData.append('current_password', currentPassword);
+      if (newPassword) formData.append('new_password', newPassword);
+      if (avatarFile) formData.append('avatar', avatarFile);
+
       const response = await fetch(`${API_URL}/user/`, {
         method: 'PATCH',
         headers: {
           Authorization: `Bearer ${token}`,
-          'Content-Type': 'application/json',
         },
-        body: JSON.stringify({
-          username,
-          email,
-          current_password: currentPassword,
-          new_password: newPassword,
-        }),
+        body: formData,
       });
       const data = await response.json();
 
@@ -90,6 +142,8 @@ export default function ProfilePage() {
 
       setCurrentPassword('');
       setNewPassword('');
+      setAvatarFile(null);
+      setAvatarPreview('');
       setMessage('Данные профиля успешно сохранены');
       await refreshUser();
     } catch {
@@ -109,6 +163,8 @@ export default function ProfilePage() {
 
   const activeOrders = orders.filter((order) => !['delivered', 'cancelled'].includes(order.status)).length;
   const totalSpent = orders.reduce((sum, order) => sum + Number(order.total_price || 0), 0);
+  const fullName = [lastName, firstName, patronymic].filter(Boolean).join(' ');
+  const avatarUrl = avatarPreview || user?.avatar_url;
 
   return (
     <div className="min-h-screen bg-gray-50 py-8">
@@ -121,11 +177,16 @@ export default function ProfilePage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <aside className="lg:col-span-1 space-y-6">
             <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-              <div className="w-20 h-20 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center text-3xl font-bold">
-                {(user?.username || 'U').charAt(0).toUpperCase()}
+              <div className="w-24 h-24 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center text-3xl font-bold overflow-hidden">
+                {avatarUrl ? (
+                  <img src={avatarUrl} alt="Аватар пользователя" className="w-full h-full object-cover" />
+                ) : (
+                  (user?.username || 'U').charAt(0).toUpperCase()
+                )}
               </div>
-              <h2 className="mt-4 text-xl font-bold text-gray-900">{user?.username}</h2>
+              <h2 className="mt-4 text-xl font-bold text-gray-900">{fullName || user?.username}</h2>
               <p className="text-gray-500 break-all">{user?.email}</p>
+              {phone && <p className="mt-2 text-gray-700">{phone}</p>}
             </div>
 
             <div className="grid grid-cols-2 gap-4">
@@ -155,6 +216,21 @@ export default function ProfilePage() {
               {message && <div className="mb-4 rounded-lg bg-green-50 border border-green-200 text-green-700 px-4 py-3">{message}</div>}
               {error && <div className="mb-4 rounded-lg bg-red-50 border border-red-200 text-red-700 px-4 py-3">{error}</div>}
 
+              <div className="mb-6">
+                <p className="font-semibold text-gray-900">Фото профиля</p>
+                <p className="mt-1 text-sm text-gray-500">JPG, PNG или WebP, не больше 5 МБ</p>
+                <div className="mt-3 flex flex-wrap gap-3">
+                  <button type="button" onClick={() => fileInputRef.current?.click()} className="rounded-lg border border-orange-300 px-4 py-2 text-sm font-medium text-orange-700 hover:bg-orange-50">
+                    Выбрать фото
+                  </button>
+                  <button type="button" onClick={() => cameraInputRef.current?.click()} className="rounded-lg bg-orange-600 px-4 py-2 text-sm font-medium text-white hover:bg-orange-700">
+                    Сделать фото
+                  </button>
+                </div>
+                <input ref={fileInputRef} type="file" accept="image/*" onChange={handleAvatarChange} className="hidden" />
+                <input ref={cameraInputRef} type="file" accept="image/*" capture="user" onChange={handleAvatarChange} className="hidden" />
+              </div>
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div>
                   <label htmlFor="username" className="block text-sm font-medium text-gray-700 mb-2">Имя пользователя</label>
@@ -163,6 +239,34 @@ export default function ProfilePage() {
                 <div>
                   <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">Email</label>
                   <input id="email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} required className="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 focus:border-orange-500 focus:ring-orange-500" />
+                </div>
+                <div>
+                  <label htmlFor="last-name" className="block text-sm font-medium text-gray-700 mb-2">Фамилия</label>
+                  <input id="last-name" value={lastName} onChange={(event) => setLastName(event.target.value)} className="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 focus:border-orange-500 focus:ring-orange-500" />
+                </div>
+                <div>
+                  <label htmlFor="first-name" className="block text-sm font-medium text-gray-700 mb-2">Имя</label>
+                  <input id="first-name" value={firstName} onChange={(event) => setFirstName(event.target.value)} className="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 focus:border-orange-500 focus:ring-orange-500" />
+                </div>
+                <div>
+                  <label htmlFor="patronymic" className="block text-sm font-medium text-gray-700 mb-2">Отчество</label>
+                  <input id="patronymic" value={patronymic} onChange={(event) => setPatronymic(event.target.value)} className="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 focus:border-orange-500 focus:ring-orange-500" />
+                </div>
+                <div>
+                  <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-2">Номер телефона</label>
+                  <input id="phone" type="tel" value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="+7 (999) 123-45-67" className="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 focus:border-orange-500 focus:ring-orange-500" />
+                </div>
+                <div>
+                  <label htmlFor="birth-date" className="block text-sm font-medium text-gray-700 mb-2">Дата рождения</label>
+                  <input id="birth-date" type="date" value={birthDate} onChange={(event) => setBirthDate(event.target.value)} className="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 focus:border-orange-500 focus:ring-orange-500" />
+                </div>
+                <div>
+                  <label htmlFor="city" className="block text-sm font-medium text-gray-700 mb-2">Город</label>
+                  <input id="city" value={city} onChange={(event) => setCity(event.target.value)} className="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 focus:border-orange-500 focus:ring-orange-500" />
+                </div>
+                <div className="md:col-span-2">
+                  <label htmlFor="address" className="block text-sm font-medium text-gray-700 mb-2">Адрес</label>
+                  <textarea id="address" value={address} onChange={(event) => setAddress(event.target.value)} rows={3} className="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 focus:border-orange-500 focus:ring-orange-500" />
                 </div>
               </div>
 

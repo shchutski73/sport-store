@@ -1,5 +1,10 @@
 from django.contrib import admin
-from .models import Product, Category, ProductSpecification, Cart, CartItem, Order, OrderItem, Contact, PaymentCard
+from .models import UserProfile, Product, Category, ProductSpecification, Cart, CartItem, Order, OrderItem, Contact, PaymentCard
+
+@admin.register(UserProfile)
+class UserProfileAdmin(admin.ModelAdmin):
+    list_display = ['user', 'phone', 'city', 'birth_date']
+    search_fields = ['user__username', 'user__first_name', 'user__last_name', 'phone']
 
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
