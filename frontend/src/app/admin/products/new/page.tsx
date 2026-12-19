@@ -25,6 +25,7 @@ export default function NewProductPage() {
     category_id: '',
     in_stock: true,
   });
+  const [imageUrls, setImageUrls] = useState<string[]>(['', '', '']);
   const [specifications, setSpecifications] = useState<Array<{ name: string; value: string }>>([
     { name: '', value: '' },
   ]);
@@ -68,6 +69,22 @@ export default function NewProductPage() {
     setSpecifications(specifications.filter((_, i) => i !== index));
   };
 
+  const handleImageChange = (index: number, value: string) => {
+    setImageUrls((prev) => {
+      const next = [...prev];
+      next[index] = value;
+      return next;
+    });
+  };
+
+  const addImage = () => {
+    setImageUrls((prev) => (prev.length < 5 ? [...prev, ''] : prev));
+  };
+
+  const removeImage = (index: number) => {
+    setImageUrls((prev) => prev.filter((_, i) => i !== index));
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
@@ -84,6 +101,7 @@ export default function NewProductPage() {
           ...formData,
           category_id: formData.category_id ? parseInt(formData.category_id) : null,
           price: parseFloat(formData.price),
+          image_urls: imageUrls.filter((u) => u.trim()),
           specifications: specifications.filter(s => s.name && s.value),
         }),
       });
@@ -197,16 +215,55 @@ export default function NewProductPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                URL изображения
-              </label>
-              <input
-                type="url"
-                name="image_url"
-                value={formData.image_url}
-                onChange={handleChange}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-              />
+              <div className="flex justify-between items-center mb-2">
+                <label className="block text-sm font-medium text-gray-700">
+                  Изображения товара (2-3 фото)
+                </label>
+                {imageUrls.length < 5 && (
+                  <button
+                    type="button"
+                    onClick={addImage}
+                    className="text-sm text-orange-600 hover:text-orange-700"
+                  >
+                    + Добавить изображение
+                  </button>
+                )}
+              </div>
+              {imageUrls.map((url, index) => (
+                <div key={index} className="flex gap-2 mb-2">
+                  <input
+                    type="url"
+                    placeholder={`URL изображения ${index + 1}`}
+                    value={url}
+                    onChange={(e) => handleImageChange(index, e.target.value)}
+                    className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                  />
+                  {imageUrls.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => removeImage(index)}
+                      className="px-3 py-2 text-red-600 hover:text-red-700"
+                    >
+                      ×
+                    </button>
+                  )}
+                </div>
+              ))}
+              {imageUrls.filter((u) => u.trim()).length > 0 && (
+                <div className="grid grid-cols-3 gap-2 mt-2">
+                  {imageUrls
+                    .filter((u) => u.trim())
+                    .map((u, i) => (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        key={i}
+                        src={u}
+                        alt={`Превью ${i + 1}`}
+                        className="h-20 w-full object-cover rounded-lg border border-gray-200"
+                      />
+                    ))}
+                </div>
+              )}
             </div>
 
             <div>

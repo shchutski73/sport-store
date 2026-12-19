@@ -32,6 +32,7 @@ export default function EditProductPage() {
     category_id: '',
     in_stock: true,
   });
+  const [imageUrls, setImageUrls] = useState<string[]>([]);
   const [specifications, setSpecifications] = useState<Specification[]>([]);
 
   useEffect(() => {
@@ -58,6 +59,14 @@ export default function EditProductPage() {
             category_id: product.category?.id?.toString() || '',
             in_stock: product.in_stock !== false,
           });
+          // Заполняем галерею изображений (основное + дополнительные)
+          const imgs: string[] =
+            Array.isArray(product.images) && product.images.length > 0
+              ? product.images
+              : product.image_url
+                ? [product.image_url]
+                : [];
+          setImageUrls(imgs.length > 0 ? [...imgs, ''] : ['', '', '']);
           setSpecifications(product.specifications || []);
         }
       } catch (error) {
