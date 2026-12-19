@@ -29,6 +29,7 @@ interface Product {
   description: string;
   price: string;
   image_url?: string;
+  images?: string[];
   category?: {
     id: number;
     name: string;
@@ -50,6 +51,7 @@ export default function ProductPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [quantity, setQuantity] = useState(1);
+  const [activeImage, setActiveImage] = useState(0);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [loadingReviews, setLoadingReviews] = useState(false);
   const [showReviewForm, setShowReviewForm] = useState(false);
@@ -249,19 +251,62 @@ export default function ProductPage() {
 
         <div className="bg-white rounded-lg shadow-lg overflow-hidden">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 p-8">
-            {/* Product Image */}
-            <div className="aspect-square bg-gray-100 rounded-lg overflow-hidden">
-              {product.image_url ? (
-                <img
-                  src={product.image_url}
-                  alt={product.name}
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <div className="w-full h-full flex items-center justify-center text-gray-400">
-                  Нет фото
-                </div>
-              )}
+            {/* Product Images */}
+            <div>
+              {(() => {
+                const gallery: string[] =
+                  product.images && product.images.length > 0
+                    ? product.images
+                    : product.image_url
+                      ? [product.image_url]
+                      : [];
+                const current = gallery[Math.min(activeImage, gallery.length - 1)] ?? gallery[0];
+
+                return gallery.length > 0 ? (
+                  <>
+                    <div className="aspect-square bg-gray-100 rounded-lg overflow-hidden relative">
+                      <img
+                        src={current}
+                        alt={product.name}
+                        className="w-full h-full object-cover"
+                      />
+                      {gallery.length > 1 && (
+                        <span className="absolute top-3 right-3 bg-black/50 text-white text-sm px-2.5 py-1 rounded-full">
+                          {Math.min(activeImage, gallery.length - 1) + 1}/{gallery.length}
+                        </span>
+                      )}
+                    </div>
+                    {gallery.length > 1 && (
+                      <div className="grid grid-cols-3 gap-3 mt-3">
+                        {gallery.map((url, index) => (
+                          <button
+                            key={index}
+                            type="button"
+                            onClick={() => setActiveImage(index)}
+                            aria-label={`Фото ${index + 1}`}
+                            className={`aspect-square rounded-lg overflow-hidden bg-gray-100 border-2 transition-colors ${
+                              activeImage === index
+                                ? 'border-orange-500'
+                                : 'border-transparent hover:border-orange-300'
+                            }`}
+                          >
+                            <img
+                              src={url}
+                              alt={`${product.name} — фото ${index + 1}`}
+                              className="w-full h-full object-cover"
+                              loading="lazy"
+                            />
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <div className="aspect-square bg-gray-100 rounded-lg flex items-center justify-center text-gray-400">
+                    Нет фото
+                  </div>
+                );
+              })()}
             </div>
 
             {/* Product Info */}

@@ -7,7 +7,7 @@ from django.shortcuts import get_object_or_404
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.views import TokenObtainPairView
 import logging
-from .models import Contact, Product, Cart, CartItem, Order, OrderItem, Category, ProductSpecification, PaymentCard, Review
+from .models import Contact, Product, Cart, CartItem, Order, OrderItem, Category, ProductSpecification, ProductImage, PaymentCard, Review
 from .serializers import (
     ContactSerializer, ProductSerializer, CartSerializer, CartItemSerializer,
     OrderSerializer, OrderItemSerializer, CategorySerializer, ProductSpecificationSerializer,
@@ -111,7 +111,7 @@ def contact_view(request):
 @permission_classes([AllowAny])
 def products_view(request):
     category_slug = request.query_params.get('category', None)
-    products = Product.objects.filter(in_stock=True).prefetch_related('reviews', 'reviews__user')
+    products = Product.objects.filter(in_stock=True).prefetch_related('reviews', 'reviews__user', 'images')
     
     if category_slug:
         products = products.filter(category__slug=category_slug)
@@ -126,10 +126,10 @@ def product_detail_view(request, slug):
     # Try to get by slug first, then by ID
     # Не фильтруем по in_stock, чтобы пользователь мог видеть товар даже если он временно недоступен
     try:
-        product = Product.objects.get(slug=slug)
+        product = Product.objects.prefetch_related('images').get(slug=slug)
     except Product.DoesNotExist:
         try:
-            product = Product.objects.get(id=int(slug))
+            product = Product.objects.prefetch_related('images').get(id=int(slug))
         except (Product.DoesNotExist, ValueError):
             return Response({"error": "Product not found"}, status=status.HTTP_404_NOT_FOUND)
     
@@ -289,7 +289,7 @@ def order_detail_view(request, order_id):
 @permission_classes([IsAdminUser])
 def admin_products_view(request):
     if request.method == 'GET':
-        products = Product.objects.all().order_by('-created_at')
+        products = Product.objects.all().prefetch_related('images').order_by('-created_at')
         serializer = ProductSerializer(products, many=True)
         return Response(serializer.data)
     elif request.method == 'POST':
