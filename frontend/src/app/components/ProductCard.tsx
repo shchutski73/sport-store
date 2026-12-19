@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { useState } from 'react';
 
 export interface Product {
   id: number;
@@ -7,6 +8,7 @@ export interface Product {
   description: string;
   price: string | number;
   image_url?: string;
+  images?: string[];
   category?: {
     id: number;
     name: string;
@@ -21,12 +23,25 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product, onAddToCart }: ProductCardProps) {
+  const [activeImage, setActiveImage] = useState(0);
+
+  // Список изображений: массив images из API (основное + дополнительные),
+  // в качестве запасного варианта — одиночное image_url
+  const gallery: string[] =
+    product.images && product.images.length > 0
+      ? product.images
+      : product.image_url
+        ? [product.image_url]
+        : [];
+
+  const currentImage = gallery[activeImage] ?? gallery[0];
+
   return (
     <article className="group h-full min-h-[390px] bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden transition-[box-shadow,transform,border-color] duration-200 hover:-translate-y-1 hover:border-orange-200 hover:shadow-lg">
       <div className="relative h-44 sm:h-48 bg-gray-100 overflow-hidden">
-        {product.image_url ? (
+        {currentImage ? (
           <Image
-            src={product.image_url}
+            src={currentImage}
             alt={product.name}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
@@ -42,7 +57,42 @@ export function ProductCard({ product, onAddToCart }: ProductCardProps) {
             </svg>
           </div>
         )}
+        {gallery.length > 1 && (
+          <span className="absolute top-2 right-2 bg-black/50 text-white text-xs px-2 py-0.5 rounded-full pointer-events-none">
+            {activeImage + 1}/{gallery.length}
+          </span>
+        )}
       </div>
+
+      {gallery.length > 1 && (
+        <div className="flex gap-1.5 px-3 pt-3">
+          {gallery.map((url, index) => (
+            <button
+              key={index}
+              type="button"
+              aria-label={`Изображение ${index + 1}`}
+              onClick={(e) => {
+                e.preventDefault();
+                setActiveImage(index);
+              }}
+              className={`relative w-12 h-12 rounded-md overflow-hidden bg-gray-100 border transition-colors ${
+                activeImage === index ? 'border-orange-500 ring-1 ring-orange-400' : 'border-gray-200 hover:border-orange-300'
+              }`}
+            >
+              <Image
+                src={url}
+                alt={`${product.name} — фото ${index + 1}`}
+                fill
+                loading="lazy"
+                decoding="async"
+                quality={60}
+                sizes="48px"
+                className="object-cover"
+              />
+            </button>
+          ))}
+        </div>
+      )}
 
       <div className="flex h-[202px] flex-col p-4">
         <h3 className="text-base font-semibold mb-2 text-gray-900 line-clamp-2 min-h-12">{product.name}</h3>

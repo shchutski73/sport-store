@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Contact, Product, Cart, CartItem, Category, ProductSpecification, Order, OrderItem, PaymentCard, Review
+from .models import Contact, Product, Cart, CartItem, Category, ProductSpecification, ProductImage, Order, OrderItem, PaymentCard, Review
 
 class ContactSerializer(serializers.ModelSerializer):
     class Meta:
@@ -16,16 +16,63 @@ class ProductSpecificationSerializer(serializers.ModelSerializer):
         model = ProductSpecification
         fields = ['name', 'value']
 
+class ProductImageSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ProductImage
+        fields = ['id', 'image_url', 'order']
+
 class ProductSerializer(serializers.ModelSerializer):
     category = CategorySerializer(read_only=True)
     category_id = serializers.IntegerField(write_only=True, required=False, allow_null=True)
     specifications = ProductSpecificationSerializer(many=True, read_only=True)
+    images = serializers.SerializerMethodField()
+    image_urls = serializers.ListField(
+        child=serializers.URLField(), write_only=True, required=False
+    )
     reviews = serializers.SerializerMethodField()
     average_rating = serializers.SerializerMethodField()
 
     class Meta:
         model = Product
-        fields = ['id', 'name', 'slug', 'description', 'price', 'image_url', 'category', 'category_id', 'in_stock', 'specifications', 'reviews', 'average_rating', 'created_at']
+        fields = ['id', 'name', 'slug', 'description', 'price', 'image_url', 'images', 'image_urls', 'category', 'category_id', 'in_stock', 'specifications', 'reviews', 'average_rating', 'created_at']
+
+    def get_images(self, obj):
+        # Первое изображение — основное (image_url), затем дополнительные
+        urls = []
+        if obj.image_url:
+            urls.append(obj.image_url)
+        try:
+            urls.extend([img.image_url for img in obj.images.all()])
+        except Exception:
+            pass
+        return urls
+
+    def _save_images(self, product, image_urls):
+        """Сохраняет список изображений: первое идёт в image_url, остальные — в ProductImage"""
+        ProductImage.objects.filter(product=product).delete()
+        if not image_urls:
+            return
+        urls = [u for u in image_urls if u]
+        if not urls:
+            return
+        product.image_url = urls[0]
+        product.save(update_fields=['image_url'])
+        for order, url in enumerate(urls[1:]):
+            ProductImage.objects.create(product=product, image_url=url, order=order)
+
+    def create(self, validated_data):
+        image_urls = validated_data.pop('image_urls', None)
+        product = super().create(validated_data)
+        if image_urls:
+            self._save_images(product, image_urls)
+        return product
+
+    def update(self, instance, validated_data):
+        image_urls = validated_data.pop('image_urls', None)
+        product = super().update(instance, validated_data)
+        if image_urls is not None:
+            self._save_images(product, image_urls)
+        return product
     
     def get_reviews(self, obj):
         try:
