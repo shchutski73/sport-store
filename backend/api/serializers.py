@@ -1,5 +1,12 @@
 from rest_framework import serializers
-from .models import Contact, Product, Cart, CartItem, Category, ProductSpecification, ProductImage, Order, OrderItem, PaymentCard, Review
+from .models import UserProfile, Contact, Product, Cart, CartItem, Category, ProductSpecification, ProductImage, Order, OrderItem, PaymentCard, Review
+
+class UserProfileSerializer(serializers.ModelSerializer):
+    avatar = serializers.ImageField(required=False, allow_null=True)
+
+    class Meta:
+        model = UserProfile
+        fields = ['patronymic', 'phone', 'birth_date', 'city', 'address', 'avatar']
 
 class ContactSerializer(serializers.ModelSerializer):
     class Meta:

@@ -7,11 +7,12 @@ from django.shortcuts import get_object_or_404
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.views import TokenObtainPairView
 import logging
-from .models import Contact, Product, Cart, CartItem, Order, OrderItem, Category, ProductSpecification, ProductImage, PaymentCard, Review
+from .models import UserProfile, Contact, Product, Cart, CartItem, Order, OrderItem, Category, ProductSpecification, ProductImage, PaymentCard, Review
 from .serializers import (
     ContactSerializer, ProductSerializer, CartSerializer, CartItemSerializer,
     OrderSerializer, OrderItemSerializer, CategorySerializer, ProductSpecificationSerializer,
-    PaymentCardSerializer, PaymentCardCreateSerializer, ReviewSerializer
+    PaymentCardSerializer, PaymentCardCreateSerializer, ReviewSerializer,
+    UserProfileSerializer
 )
 
 logger = logging.getLogger(__name__)
@@ -63,10 +64,13 @@ def register_view(request):
 @permission_classes([IsAuthenticated])
 def user_view(request):
     user = request.user
+    profile, _ = UserProfile.objects.get_or_create(user=user)
 
     if request.method == 'PATCH':
         username = request.data.get('username', user.username).strip()
         email = request.data.get('email', user.email).strip()
+        first_name = request.data.get('first_name', user.first_name).strip()
+        last_name = request.data.get('last_name', user.last_name).strip()
         current_password = request.data.get('current_password', '')
         new_password = request.data.get('new_password', '')
 
@@ -86,14 +90,43 @@ def user_view(request):
                 return Response({"error": "Новый пароль должен содержать минимум 8 символов"}, status=status.HTTP_400_BAD_REQUEST)
             user.set_password(new_password)
 
+        profile_data = {
+            field: request.data.get(field, getattr(profile, field))
+            for field in ['patronymic', 'phone', 'birth_date', 'city', 'address']
+        }
+        if profile_data['birth_date'] == '':
+            profile_data['birth_date'] = None
+        if 'avatar' in request.FILES:
+            avatar = request.FILES['avatar']
+            if avatar.size > 5 * 1024 * 1024:
+                return Response({"avatar": ["Размер фото не должен превышать 5 МБ"]}, status=status.HTTP_400_BAD_REQUEST)
+            if not avatar.content_type or not avatar.content_type.startswith('image/'):
+                return Response({"avatar": ["Выберите файл изображения"]}, status=status.HTTP_400_BAD_REQUEST)
+            profile_data['avatar'] = avatar
+
+        profile_serializer = UserProfileSerializer(profile, data=profile_data, partial=True)
+        if not profile_serializer.is_valid():
+            return Response(profile_serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
         user.username = username
         user.email = email
+        user.first_name = first_name
+        user.last_name = last_name
         user.save()
+        profile_serializer.save()
 
     return Response({
         "id": user.id,
         "username": user.username,
         "email": user.email,
+        "first_name": user.first_name,
+        "last_name": user.last_name,
+        "patronymic": profile.patronymic,
+        "phone": profile.phone,
+        "birth_date": profile.birth_date,
+        "city": profile.city,
+        "address": profile.address,
+        "avatar_url": request.build_absolute_uri(profile.avatar.url) if profile.avatar else None,
         "is_staff": user.is_staff
     })
 
