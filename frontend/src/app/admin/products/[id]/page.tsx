@@ -105,6 +105,22 @@ export default function EditProductPage() {
     setSpecifications(specifications.filter((_, i) => i !== index));
   };
 
+  const handleImageChange = (index: number, value: string) => {
+    const newImages = [...imageUrls];
+    newImages[index] = value;
+    setImageUrls(newImages);
+  };
+
+  const addImage = () => {
+    if (imageUrls.length < 5) {
+      setImageUrls([...imageUrls, '']);
+    }
+  };
+
+  const removeImage = (index: number) => {
+    setImageUrls(imageUrls.filter((_, i) => i !== index));
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSaving(true);
@@ -122,6 +138,7 @@ export default function EditProductPage() {
           category_id: formData.category_id ? parseInt(formData.category_id) : null,
           price: parseFloat(formData.price),
           specifications: specifications.filter(s => s.name && s.value),
+          image_urls: imageUrls.map((u) => u.trim()).filter((u) => u),
         }),
       });
 
@@ -244,16 +261,55 @@ export default function EditProductPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                URL изображения
-              </label>
-              <input
-                type="url"
-                name="image_url"
-                value={formData.image_url}
-                onChange={handleChange}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-              />
+              <div className="flex justify-between items-center mb-2">
+                <label className="block text-sm font-medium text-gray-700">
+                  Изображения товара (2-3 фото)
+                </label>
+                {imageUrls.length < 5 && (
+                  <button
+                    type="button"
+                    onClick={addImage}
+                    className="text-sm text-orange-600 hover:text-orange-700"
+                  >
+                    + Добавить изображение
+                  </button>
+                )}
+              </div>
+              {imageUrls.map((url, index) => (
+                <div key={index} className="flex gap-2 mb-2">
+                  <input
+                    type="url"
+                    placeholder={`URL изображения ${index + 1}`}
+                    value={url}
+                    onChange={(e) => handleImageChange(index, e.target.value)}
+                    className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                  />
+                  {imageUrls.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => removeImage(index)}
+                      className="px-3 py-2 text-red-600 hover:text-red-700"
+                    >
+                      ×
+                    </button>
+                  )}
+                </div>
+              ))}
+              {imageUrls.filter((u) => u.trim()).length > 0 && (
+                <div className="grid grid-cols-3 gap-2 mt-2">
+                  {imageUrls
+                    .filter((u) => u.trim())
+                    .map((u, i) => (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        key={i}
+                        src={u}
+                        alt={`Превью ${i + 1}`}
+                        className="h-20 w-full object-cover rounded-lg border border-gray-200"
+                      />
+                    ))}
+                </div>
+              )}
             </div>
 
             <div>
